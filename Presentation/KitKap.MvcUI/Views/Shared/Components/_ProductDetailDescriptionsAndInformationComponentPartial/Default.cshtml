@@ -7,183 +7,97 @@
                href="#product-desc-content" role="tab" aria-controls="product-desc-content"
                aria-selected="true">Açıklama</a>
         </li>
-
         <li class="nav-item">
-            <a class="nav-link" id="product-tab-tags" data-toggle="tab"
-               href="#product-tags-content" role="tab" aria-controls="product-tags-content"
-               aria-selected="false">
-                Ek Bilgiler
-            </a>
+            <a class="nav-link" id="product-tab-info" data-toggle="tab"
+               href="#product-info-content" role="tab" aria-controls="product-info-content"
+               aria-selected="false">Kitap Bilgileri</a>
         </li>
-
         <li class="nav-item">
-            <a class="nav-link" id="product-tab-reviews" data-toggle="tab"
-               href="#product-reviews-content" role="tab"
-               aria-controls="product-reviews-content" aria-selected="false">
-                Değerlendirme
-                (1)
-            </a>
+            <a class="nav-link" id="product-tab-demo" data-toggle="tab"
+               href="#product-demo-content" role="tab" aria-controls="product-demo-content"
+               aria-selected="false">⚠️ Demo Uyarısı</a>
         </li>
     </ul>
 
     <div class="tab-content">
+        <!-- Açıklama -->
         <div class="tab-pane fade show active" id="product-desc-content" role="tabpanel"
              aria-labelledby="product-tab-desc">
             <div class="product-desc-content">
-                <p>
-                    @Model.Description
-                </p>
-                <ul>
-                    <li>
-                        İstediğiniz Ürün Tipleri - Basit,
-                        Yapılandırılabilir
-                    </li>
-                    <li>
-                        İndirilebilir/Dijital Ürünler, Sanal
-                        Ürünler
-                    </li>
-                    <li>
-                        Ön siparişli Öğelerle Envanter Yönetimi
-                    </li>
-                </ul>
-                <p class="mb-0">
-                    @Model.Description
-                </p>
-            </div><!-- End .product-desc-content -->
-        </div><!-- End .tab-pane -->
+                <h4>Ürün Açıklaması</h4>
+                <p>@Model.Description</p>
+            </div>
+        </div>
 
-        <div class="tab-pane fade" id="product-tags-content" role="tabpanel"
-             aria-labelledby="product-tab-tags">
-            <table class="table table-striped mt-2">
-                <tbody>
-                    <tr>
-                        <th>Kilo</th>
-                        <td>23 kg</td>
-                    </tr>
+        <!-- Kitap Bilgileri -->
+        <div class="tab-pane fade" id="product-info-content" role="tabpanel"
+             aria-labelledby="product-tab-info">
+            <div class="product-desc-content">
+                <h4>Kitap Detayları</h4>
+                <table class="table table-striped mt-2">
+                    <tbody>
+                        @if (!string.IsNullOrEmpty(Model.Author))
+                        {
+                            <tr>
+                                <th width="200">Yazar</th>
+                                <td>@Model.Author</td>
+                            </tr>
+                        }
+                        @if (Model.PublicationDate.HasValue)
+                        {
+                            <tr>
+                                <th>Yayın Tarihi</th>
+                                <td>@Model.PublicationDate.Value.ToString("dd.MM.yyyy")</td>
+                            </tr>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Language))
+                        {
+                            <tr>
+                                <th>Dil</th>
+                                <td>@Model.Language</td>
+                            </tr>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Condition))
+                        {
+                            <tr>
+                                <th>Durum</th>
+                                <td>@Model.Condition</td>
+                            </tr>
+                        }
+                        <tr>
+                            <th>Kategori</th>
+                            <td>@Model.CategoryName</td>
+                        </tr>
+                        <tr>
+                            <th>Stok</th>
+                            <td>@Model.Stock adet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-                    <tr>
-                        <th>Ölçüler</th>
-                        <td>12 × 24 × 35 cm</td>
-                    </tr>
-
-                    <tr>
-                        <th>Renkler</th>
-                        <td>Siyah, Yeşil, Çivit Mavisi</td>
-                    </tr>
-
-                    <tr>
-                        <th>Boyut</th>
-                        <td>Büyük, Orta, Küçük</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div><!-- End .tab-pane -->
-
-        <div class="tab-pane fade" id="product-reviews-content" role="tabpanel"
-             aria-labelledby="product-tab-reviews">
-            <div class="product-reviews-content">
-                <h3 class="reviews-title">@Model.Name için 1 inceleme</h3>
-
-                <div class="comment-list">
-                    <div class="comments">
-                        <figure class="img-thumbnail">
-                            <img src="~/template/assets/images/blog/author.jpg" alt="author" width="80"
-                                 height="80">
-                        </figure>
-
-                        <div class="comment-block">
-                            <div class="comment-header">
-                                <div class="comment-arrow"></div>
-
-                                <div class="ratings-container float-sm-right">
-                                    <div class="product-ratings">
-                                        <span class="ratings" style="width:60%"></span>
-                                        <!-- End .ratings -->
-                                        <span class="tooltiptext tooltip-top"></span>
-                                    </div><!-- End .product-ratings -->
-                                </div>
-
-                                <span class="comment-by">
-                                    <strong>Yunus Emre</strong> – Nisan 12, 2025
-                                </span>
-                            </div>
-
-                            <div class="comment-content">
-                                <p>Mükemmel.</p>
-                            </div>
-                        </div>
-                    </div>
+        <!-- Demo Uyarısı -->
+        <div class="tab-pane fade" id="product-demo-content" role="tabpanel"
+             aria-labelledby="product-tab-demo">
+            <div class="product-desc-content">
+                <div class="alert alert-warning">
+                    <h4 class="alert-heading">⚠️ DEMO PROJE UYARISI</h4>
+                    <hr>
+                    <p><strong>Bu site gerçek bir e-ticaret platformu DEĞİLDİR.</strong></p>
+                    <ul class="mb-0">
+                        <li>Gerçek ürün satışı yapılmaz</li>
+                        <li>Teslimat yapılmaz</li>
+                        <li>ASLA gerçek ödeme bilgisi girmeyiniz</li>
+                        <li>Bu proje portföy amaçlı oluşturulmuştur</li>
+                    </ul>
                 </div>
-
-                <div class="divider"></div>
-
-                <div class="add-product-review">
-                    <h3 class="review-title">Bir Yorum Yaz</h3>
-
-                    <form action="#" class="comment-form m-0">
-                        <div class="rating-form">
-                            <label for="rating">
-                                Puanın <span class="required">*</span>
-                            </label>
-                            <span class="rating-stars">
-                                <a class="star-1" href="#">1</a>
-                                <a class="star-2" href="#">2</a>
-                                <a class="star-3" href="#">3</a>
-                                <a class="star-4" href="#">4</a>
-                                <a class="star-5" href="#">5</a>
-                            </span>
-
-                            <select name="rating" id="rating" required=""
-                                    style="display: none;">
-                                <option value="">Rate…</option>
-                                <option value="5">Perfect</option>
-                                <option value="4">Good</option>
-                                <option value="3">Average</option>
-                                <option value="2">Not that bad</option>
-                                <option value="1">Very poor</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Yorumun <span class="required">*</span></label>
-                            <textarea cols="5" rows="6"
-                                      class="form-control form-control-sm"></textarea>
-                        </div><!-- End .form-group -->
-
-
-                        <div class="row">
-                            <div class="col-md-6 col-xl-12">
-                                <div class="form-group">
-                                    <label>Kullanıcı Adı <span class="required">*</span></label>
-                                    <input type="text" class="form-control form-control-sm"
-                                           required>
-                                </div><!-- End .form-group -->
-                            </div>
-
-                            <div class="col-md-6 col-xl-12">
-                                <div class="form-group">
-                                    <label>E-mail <span class="required">*</span></label>
-                                    <input type="text" class="form-control form-control-sm"
-                                           required>
-                                </div><!-- End .form-group -->
-                            </div>
-
-                            <div class="col-md-6 col-xl-12">
-                                <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input"
-                                           id="save-name" />
-                                    <label class="custom-control-label mb-0"
-                                           for="save-name">
-                                        Bir dahaki sefere yorum yaptığımda kullanılmak üzere adımı, e-posta adresimi ve web site adresimi bu tarayıcıya kaydet.
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <input type="submit" class="btn btn-primary" value="Paylaş">
-                    </form>
-                </div><!-- End .add-product-review -->
-            </div><!-- End .product-reviews-content -->
-        </div><!-- End .tab-pane -->
-    </div><!-- End .tab-content -->
+                <p class="mb-0">
+                    Bu site, ASP.NET Core MVC teknolojileri kullanılarak geliştirilmiş
+                    bir demo e-ticaret projesidir. Tüm içerik ve işlemler eğitim ve
+                    portföy gösterimi amaçlıdır.
+                </p>
+            </div>
+        </div>
+    </div>
 </div>

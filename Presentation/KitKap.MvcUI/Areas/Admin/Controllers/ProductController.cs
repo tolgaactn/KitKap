@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using KitKap.Service.Services.Interfaces;
 using KitKap.MvcUI.Areas.Admin.ViewModels.ProductImagesViewModels;
 using KitKap.Service.Dtos.ProductDtos;
+using System.Security.Claims;
 
 namespace KitKap.MvcUI.Areas.Admin.Controllers
 {
@@ -81,6 +82,9 @@ namespace KitKap.MvcUI.Areas.Admin.Controllers
         {
             if (ModelState.IsValid)
             {
+                // ✅ GİRİŞ YAPAN KULLANICININ ID'SİNİ OTOMATİK AL
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
                 var productImageDtos = new List<CreateProductImageDto>();
 
                 if (model.ProductImageFiles != null && model.ProductImageFiles.Any())
@@ -90,6 +94,13 @@ namespace KitKap.MvcUI.Areas.Admin.Controllers
                         var file = model.ProductImageFiles[i];
                         var fileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
                         var uploadPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads/products", fileName);
+
+                        // ✅ Klasör yoksa oluştur
+                        var directory = Path.GetDirectoryName(uploadPath);
+                        if (!Directory.Exists(directory))
+                        {
+                            Directory.CreateDirectory(directory);
+                        }
 
                         using (var stream = new FileStream(uploadPath, FileMode.Create))
                         {
@@ -110,11 +121,11 @@ namespace KitKap.MvcUI.Areas.Admin.Controllers
                     Name = model.Name,
                     Description = model.Description,
                     CategoryId = model.CategoryId,
-                    Status = model.Status,
-                    OwnerId = model.OwnerId,
+                    Status = Product.ProductStatus.InStock,
+                    OwnerId = userId,  // ✅ Otomatik Owner ID
                     Price = model.Price,
                     Stock = model.Stock,
-                    IsDeleted = model.IsDeleted,
+                    IsDeleted = false,
                     ProductImages = productImageDtos
                 };
 
@@ -187,6 +198,9 @@ namespace KitKap.MvcUI.Areas.Admin.Controllers
                 return View(model);
             }
 
+            // ✅ OwnerId'yi korumak için mevcut product'tan al (değiştirme)
+            var existingProduct = await _productService.GetByIdProduct(model.Id);
+
             var updateProductDto = new UpdateProductDto
             {
                 Id = model.Id,
@@ -197,7 +211,7 @@ namespace KitKap.MvcUI.Areas.Admin.Controllers
                 CategoryId = model.CategoryId,
                 Status = model.Status,
                 IsDeleted = model.IsDeleted,
-                OwnerId = model.OwnerId
+                OwnerId = existingProduct.OwnerId  // ✅ Mevcut owner'ı koru
             };
 
             await _productService.UpdateAsync(updateProductDto);
