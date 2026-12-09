@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace KitKap.DataAccess.Migrations
 {
     /// <inheritdoc />
-    public partial class Updates : Migration
+    public partial class Initial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -94,6 +94,7 @@ namespace KitKap.DataAccess.Migrations
                     AddressId = table.Column<int>(type: "int", nullable: true),
                     Balance = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     IsActived = table.Column<bool>(type: "bit", nullable: false),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
                     Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
@@ -335,7 +336,7 @@ namespace KitKap.DataAccess.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: true),
-                    GuestId = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    GuestId = table.Column<string>(type: "nvarchar(450)", nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     IsCheckedOut = table.Column<bool>(type: "bit", nullable: false)
                 },
@@ -472,16 +473,78 @@ namespace KitKap.DataAccess.Migrations
             migrationBuilder.InsertData(
                 table: "Abouts",
                 columns: new[] { "AboutId", "Address", "Description", "Email", "Phone" },
-                values: new object[] { 1, "dsd", "as", "sdas", "sdwq" });
+                values: new object[] { 1, "İstanbul / Türkiye", "KitKap, 2025 yılında kurulan ve ikinci el kitap alışverişini kolaylaştırmayı hedefleyen modern bir e-ticaret platformudur.", "info@kitkap.com", "+90 (543) 905 71 36" });
+
+            migrationBuilder.InsertData(
+                table: "AspNetUsers",
+                columns: new[] { "Id", "AccessFailedCount", "AddressId", "Balance", "ConcurrencyStamp", "CreatedDate", "Email", "EmailConfirmed", "FirstName", "IsActived", "LastName", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
+                values: new object[] { "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d", 0, null, 0m, "97e86e39-58f9-46f2-ab36-cde09432e3dd", null, "admin@kitkap.com", true, "Tolga", true, "Çetin", false, null, "ADMIN@KITKAP.COM", "ADMIN@KITKAP.COM", "AQAAAAIAAYagAAAAENVRnWTJKZw82GS2yOj56MEvY6NjFzZbod3HYIMSEPvKU1VZphylSJYHWk5f1CxKLg==", null, false, "beaf31e9-a476-45cc-a60e-dce6efbc46c3", false, "admin@kitkap.com" });
 
             migrationBuilder.InsertData(
                 table: "Categories",
                 columns: new[] { "Id", "CreatedDate", "Description", "IsDeleted", "Name", "ParentCategoryId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2025, 11, 6, 1, 12, 14, 7, DateTimeKind.Local).AddTicks(7522), "Kitapların olduğu kategori", false, "Kitap", null },
-                    { 2, new DateTime(2025, 11, 6, 1, 12, 14, 7, DateTimeKind.Local).AddTicks(7533), "Teknolojilerin  olduğu kategori", false, "Teknoloji", null },
-                    { 3, new DateTime(2025, 11, 6, 1, 12, 14, 7, DateTimeKind.Local).AddTicks(7534), "Romanların olduğu kategori", false, "Roman", 1 }
+                    { 1, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(140), "Roman, hikaye, şiir ve edebiyat eserleri", false, "Edebiyat", null },
+                    { 2, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(152), "Bilim, teknoloji ve mühendislik kitapları", false, "Bilim ve Teknoloji", null },
+                    { 3, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(153), "Kişisel gelişim ve motivasyon kitapları", false, "Kişisel Gelişim", null },
+                    { 4, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(154), "Tarih ve biyografi kitapları", false, "Tarih", null },
+                    { 5, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(155), "Çocuklar için hikaye ve eğitim kitapları", false, "Çocuk Kitapları", null },
+                    { 6, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(156), "Türk ve dünya romanları", false, "Roman", 1 },
+                    { 7, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(157), "Kısa hikaye koleksiyonları", false, "Hikaye", 1 },
+                    { 8, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(158), "Şiir kitapları", false, "Şiir", 1 },
+                    { 9, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(159), "Dünya klasikleri", false, "Klasikler", 1 },
+                    { 10, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(160), "Programlama ve yazılım geliştirme", false, "Yazılım", 2 },
+                    { 11, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(161), "Bilim ve araştırma kitapları", false, "Bilim", 2 },
+                    { 12, new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(161), "Matematik kitapları", false, "Matematik", 2 }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Products",
+                columns: new[] { "Id", "ApprovalStatus", "CategoryId", "Condition", "CreatedAt", "DeletedAt", "Description", "Discriminator", "IsDeleted", "Name", "OwnerId", "Price", "Status", "Stock", "UpdatedAt" },
+                values: new object[,]
+                {
+                    { 6L, 1, 3, 1, new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8114), null, "James Clear'ın küçük alışkanlıkların büyük değişimler yaratabileceğini anlattığı etkileyici kitap.", "Product", false, "Atomic Habits", "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d", 170.00m, 1, 1500, null },
+                    { 7L, 1, 3, 3, new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8116), null, "Rolf Dobelli'nin bilişsel yanılgılar ve daha iyi düşünme yolları üzerine rehberi.", "Product", false, "Düşünme Sanatı", "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d", 155.00m, 1, 1500, null },
+                    { 8L, 1, 4, 2, new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8118), null, "Yuval Noah Harari'nin insanlık tarihine farklı bir bakış açısı getiren çığır açan eseri.", "Product", false, "Sapiens", "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d", 150.00m, 1, 1500, null },
+                    { 10L, 1, 5, 0, new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8122), null, "Antoine de Saint-Exupéry'nin her yaştan okuyucuya hitap eden efsanevi eseri.", "Product", false, "Küçük Prens", "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d", 120.00m, 1, 1500, null }
+                });
+
+            migrationBuilder.InsertData(
+                table: "ProductImages",
+                columns: new[] { "Id", "AltText", "CreatedAt", "ImageUrl", "IsDeleted", "IsMain", "ProductId", "UpdatedAt" },
+                values: new object[,]
+                {
+                    { 6L, "Atomic Habits", new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8178), "/template/assets/images/products/atomichabits.jpg", false, true, 6L, null },
+                    { 7L, "Düşünme Sanatı", new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8180), "/template/assets/images/products/dusunmesanati.jpg", false, true, 7L, null },
+                    { 8L, "Sapiens", new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8181), "/template/assets/images/products/sapiens.jpg", false, true, 8L, null },
+                    { 10L, "Küçük Prens", new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8183), "/template/assets/images/products/kucukprens.jpg", false, true, 10L, null }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Products",
+                columns: new[] { "Id", "ApprovalStatus", "CategoryId", "Condition", "CreatedAt", "DeletedAt", "Description", "Discriminator", "IsDeleted", "Name", "OwnerId", "Price", "Status", "Stock", "UpdatedAt" },
+                values: new object[,]
+                {
+                    { 1L, 1, 6, 2, new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8103), null, "Dostoyevski'nin en ünlü eserlerinden biri. Bir üniversite öğrencisinin psikolojik çöküşünü anlatan derin bir roman.", "Product", false, "Suç ve Ceza", "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d", 135.00m, 1, 1500, null },
+                    { 2L, 1, 6, 1, new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8106), null, "George Orwell'in distopik başyapıtı. Totaliter bir rejimin bireyi nasıl yok ettiğini anlatan güçlü bir eser.", "Product", false, "1984", "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d", 95.00m, 1, 1500, null },
+                    { 3L, 1, 9, 3, new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8109), null, "Victor Hugo'nun şaheseri. Adalet, sevgi ve insanlık üzerine dokunaklı bir hikaye.", "Product", false, "Sefiller", "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d", 95.00m, 1, 1500, null },
+                    { 4L, 1, 10, 0, new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8111), null, "Robert C. Martin'in yazılım geliştiriciler için vazgeçilmez kitabı. Okunabilir ve sürdürülebilir kod yazma sanatı.", "Product", false, "Temiz Kod", "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d", 345.00m, 1, 1500, null },
+                    { 5L, 1, 10, 2, new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8113), null, "Başlangıçtan ileri seviyeye C# programlama dili. Pratik örnekler ve projelerle desteklenmiş kapsamlı bir kaynak.", "Product", false, "C# ile Programlama", "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d", 250.00m, 1, 1500, null },
+                    { 9L, 1, 8, 4, new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8120), null, "Mehmet Akif Ersoy'un Türk edebiyatının en önemli şiir eserlerinden biri.", "Product", false, "Safahat", "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d", 85.00m, 1, 1500, null }
+                });
+
+            migrationBuilder.InsertData(
+                table: "ProductImages",
+                columns: new[] { "Id", "AltText", "CreatedAt", "ImageUrl", "IsDeleted", "IsMain", "ProductId", "UpdatedAt" },
+                values: new object[,]
+                {
+                    { 1L, "Suç ve Ceza", new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8170), "/template/assets/images/products/sucveceza.jpg", false, true, 1L, null },
+                    { 2L, "1984", new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8173), "/template/assets/images/products/1984.jpg", false, true, 2L, null },
+                    { 3L, "Sefiller", new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8175), "/template/assets/images/products/sefiller.jpg", false, true, 3L, null },
+                    { 4L, "Temiz Kod", new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8176), "/template/assets/images/products/temizkod.jpg", false, true, 4L, null },
+                    { 5L, "C# ile Programlama", new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8177), "/template/assets/images/products/programlama.jpg", false, true, 5L, null },
+                    { 9L, "Safahat", new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8182), "/template/assets/images/products/safahat.jpg", false, true, 9L, null }
                 });
 
             migrationBuilder.CreateIndex(
@@ -589,11 +652,19 @@ namespace KitKap.DataAccess.Migrations
                 column: "ShoppingCartId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_ShoppingCarts_GuestId_IsCheckedOut",
+                table: "ShoppingCarts",
+                columns: new[] { "GuestId", "IsCheckedOut" });
+
+            migrationBuilder.CreateIndex(
                 name: "IX_ShoppingCarts_UserId",
                 table: "ShoppingCarts",
-                column: "UserId",
-                unique: true,
-                filter: "[UserId] IS NOT NULL");
+                column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ShoppingCarts_UserId_IsCheckedOut",
+                table: "ShoppingCarts",
+                columns: new[] { "UserId", "IsCheckedOut" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Transactions_OrderId",

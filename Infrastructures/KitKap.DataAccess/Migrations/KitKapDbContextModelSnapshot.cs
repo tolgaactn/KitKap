@@ -107,6 +107,28 @@ namespace KitKap.DataAccess.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+                            AccessFailedCount = 0,
+                            Balance = 0m,
+                            ConcurrencyStamp = "97e86e39-58f9-46f2-ab36-cde09432e3dd",
+                            Email = "admin@kitkap.com",
+                            EmailConfirmed = true,
+                            FirstName = "Tolga",
+                            IsActived = true,
+                            LastName = "Çetin",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@KITKAP.COM",
+                            NormalizedUserName = "ADMIN@KITKAP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAENVRnWTJKZw82GS2yOj56MEvY6NjFzZbod3HYIMSEPvKU1VZphylSJYHWk5f1CxKLg==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "beaf31e9-a476-45cc-a60e-dce6efbc46c3",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@kitkap.com"
+                        });
                 });
 
             modelBuilder.Entity("Kitkap.Entity.Entities.About", b =>
@@ -141,8 +163,8 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             AboutId = 1,
-                            Address = "Türkiye",
-                            Description = "KitKap, 2025 yılında kurulan ve ikinci el kitap alışverişini kolaylaştırmayı hedefleyen modern bir e-ticaret platformudur. \r\n\r\nMisyonumuz, kitap severlerin okudukları kitapları paylaşmalarını ve yeni kitaplara ulaşmalarını kolaylaştırmaktır. Sürdürülebilir okuma alışkanlıkları geliştirerek hem çevreye katkı sağlamayı hem de kitap kültürünü yaygınlaştırmayı amaçlıyoruz.\r\n\r\nKitKap olarak, her kitabın yeni bir okuyucuya ulaşması gerektiğine inanıyoruz. Platformumuz, güvenli ve kullanıcı dostu yapısıyla kitap alım-satımını herkes için erişilebilir hale getiriyor.",
+                            Address = "İstanbul / Türkiye",
+                            Description = "KitKap, 2025 yılında kurulan ve ikinci el kitap alışverişini kolaylaştırmayı hedefleyen modern bir e-ticaret platformudur.",
                             Email = "info@kitkap.com",
                             Phone = "+90 (543) 905 71 36"
                         });
@@ -221,7 +243,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7773),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(140),
                             Description = "Roman, hikaye, şiir ve edebiyat eserleri",
                             IsDeleted = false,
                             Name = "Edebiyat"
@@ -229,7 +251,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 2,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7787),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(152),
                             Description = "Bilim, teknoloji ve mühendislik kitapları",
                             IsDeleted = false,
                             Name = "Bilim ve Teknoloji"
@@ -237,7 +259,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 3,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7788),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(153),
                             Description = "Kişisel gelişim ve motivasyon kitapları",
                             IsDeleted = false,
                             Name = "Kişisel Gelişim"
@@ -245,7 +267,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 4,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7789),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(154),
                             Description = "Tarih ve biyografi kitapları",
                             IsDeleted = false,
                             Name = "Tarih"
@@ -253,7 +275,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 5,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7790),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(155),
                             Description = "Çocuklar için hikaye ve eğitim kitapları",
                             IsDeleted = false,
                             Name = "Çocuk Kitapları"
@@ -261,7 +283,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 6,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7791),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(156),
                             Description = "Türk ve dünya romanları",
                             IsDeleted = false,
                             Name = "Roman",
@@ -270,7 +292,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 7,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7792),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(157),
                             Description = "Kısa hikaye koleksiyonları",
                             IsDeleted = false,
                             Name = "Hikaye",
@@ -279,7 +301,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 8,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7793),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(158),
                             Description = "Şiir kitapları",
                             IsDeleted = false,
                             Name = "Şiir",
@@ -288,7 +310,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 9,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7794),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(159),
                             Description = "Dünya klasikleri",
                             IsDeleted = false,
                             Name = "Klasikler",
@@ -297,7 +319,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 10,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7795),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(160),
                             Description = "Programlama ve yazılım geliştirme",
                             IsDeleted = false,
                             Name = "Yazılım",
@@ -306,7 +328,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 11,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7796),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(161),
                             Description = "Bilim ve araştırma kitapları",
                             IsDeleted = false,
                             Name = "Bilim",
@@ -315,7 +337,7 @@ namespace KitKap.DataAccess.Migrations
                         new
                         {
                             Id = 12,
-                            CreatedDate = new DateTime(2025, 11, 20, 13, 54, 52, 45, DateTimeKind.Local).AddTicks(7797),
+                            CreatedDate = new DateTime(2025, 11, 21, 16, 11, 9, 292, DateTimeKind.Local).AddTicks(161),
                             Description = "Matematik kitapları",
                             IsDeleted = false,
                             Name = "Matematik",
@@ -538,6 +560,158 @@ namespace KitKap.DataAccess.Migrations
                     b.HasDiscriminator<string>("Discriminator").HasValue("Product");
 
                     b.UseTphMappingStrategy();
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            ApprovalStatus = 1,
+                            CategoryId = 6,
+                            Condition = 2,
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8103),
+                            Description = "Dostoyevski'nin en ünlü eserlerinden biri. Bir üniversite öğrencisinin psikolojik çöküşünü anlatan derin bir roman.",
+                            IsDeleted = false,
+                            Name = "Suç ve Ceza",
+                            OwnerId = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+                            Price = 135.00m,
+                            Status = 1,
+                            Stock = 1500
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            ApprovalStatus = 1,
+                            CategoryId = 6,
+                            Condition = 1,
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8106),
+                            Description = "George Orwell'in distopik başyapıtı. Totaliter bir rejimin bireyi nasıl yok ettiğini anlatan güçlü bir eser.",
+                            IsDeleted = false,
+                            Name = "1984",
+                            OwnerId = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+                            Price = 95.00m,
+                            Status = 1,
+                            Stock = 1500
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            ApprovalStatus = 1,
+                            CategoryId = 9,
+                            Condition = 3,
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8109),
+                            Description = "Victor Hugo'nun şaheseri. Adalet, sevgi ve insanlık üzerine dokunaklı bir hikaye.",
+                            IsDeleted = false,
+                            Name = "Sefiller",
+                            OwnerId = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+                            Price = 95.00m,
+                            Status = 1,
+                            Stock = 1500
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            ApprovalStatus = 1,
+                            CategoryId = 10,
+                            Condition = 0,
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8111),
+                            Description = "Robert C. Martin'in yazılım geliştiriciler için vazgeçilmez kitabı. Okunabilir ve sürdürülebilir kod yazma sanatı.",
+                            IsDeleted = false,
+                            Name = "Temiz Kod",
+                            OwnerId = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+                            Price = 345.00m,
+                            Status = 1,
+                            Stock = 1500
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            ApprovalStatus = 1,
+                            CategoryId = 10,
+                            Condition = 2,
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8113),
+                            Description = "Başlangıçtan ileri seviyeye C# programlama dili. Pratik örnekler ve projelerle desteklenmiş kapsamlı bir kaynak.",
+                            IsDeleted = false,
+                            Name = "C# ile Programlama",
+                            OwnerId = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+                            Price = 250.00m,
+                            Status = 1,
+                            Stock = 1500
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            ApprovalStatus = 1,
+                            CategoryId = 3,
+                            Condition = 1,
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8114),
+                            Description = "James Clear'ın küçük alışkanlıkların büyük değişimler yaratabileceğini anlattığı etkileyici kitap.",
+                            IsDeleted = false,
+                            Name = "Atomic Habits",
+                            OwnerId = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+                            Price = 170.00m,
+                            Status = 1,
+                            Stock = 1500
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            ApprovalStatus = 1,
+                            CategoryId = 3,
+                            Condition = 3,
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8116),
+                            Description = "Rolf Dobelli'nin bilişsel yanılgılar ve daha iyi düşünme yolları üzerine rehberi.",
+                            IsDeleted = false,
+                            Name = "Düşünme Sanatı",
+                            OwnerId = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+                            Price = 155.00m,
+                            Status = 1,
+                            Stock = 1500
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            ApprovalStatus = 1,
+                            CategoryId = 4,
+                            Condition = 2,
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8118),
+                            Description = "Yuval Noah Harari'nin insanlık tarihine farklı bir bakış açısı getiren çığır açan eseri.",
+                            IsDeleted = false,
+                            Name = "Sapiens",
+                            OwnerId = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+                            Price = 150.00m,
+                            Status = 1,
+                            Stock = 1500
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            ApprovalStatus = 1,
+                            CategoryId = 8,
+                            Condition = 4,
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8120),
+                            Description = "Mehmet Akif Ersoy'un Türk edebiyatının en önemli şiir eserlerinden biri.",
+                            IsDeleted = false,
+                            Name = "Safahat",
+                            OwnerId = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+                            Price = 85.00m,
+                            Status = 1,
+                            Stock = 1500
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            ApprovalStatus = 1,
+                            CategoryId = 5,
+                            Condition = 0,
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8122),
+                            Description = "Antoine de Saint-Exupéry'nin her yaştan okuyucuya hitap eden efsanevi eseri.",
+                            IsDeleted = false,
+                            Name = "Küçük Prens",
+                            OwnerId = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+                            Price = 120.00m,
+                            Status = 1,
+                            Stock = 1500
+                        });
                 });
 
             modelBuilder.Entity("Kitkap.Entity.Entities.ProductImage", b =>
@@ -575,6 +749,108 @@ namespace KitKap.DataAccess.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("ProductImages");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            AltText = "Suç ve Ceza",
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8170),
+                            ImageUrl = "/template/assets/images/products/sucveceza.jpg",
+                            IsDeleted = false,
+                            IsMain = true,
+                            ProductId = 1L
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            AltText = "1984",
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8173),
+                            ImageUrl = "/template/assets/images/products/1984.jpg",
+                            IsDeleted = false,
+                            IsMain = true,
+                            ProductId = 2L
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            AltText = "Sefiller",
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8175),
+                            ImageUrl = "/template/assets/images/products/sefiller.jpg",
+                            IsDeleted = false,
+                            IsMain = true,
+                            ProductId = 3L
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            AltText = "Temiz Kod",
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8176),
+                            ImageUrl = "/template/assets/images/products/temizkod.jpg",
+                            IsDeleted = false,
+                            IsMain = true,
+                            ProductId = 4L
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            AltText = "C# ile Programlama",
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8177),
+                            ImageUrl = "/template/assets/images/products/programlama.jpg",
+                            IsDeleted = false,
+                            IsMain = true,
+                            ProductId = 5L
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            AltText = "Atomic Habits",
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8178),
+                            ImageUrl = "/template/assets/images/products/atomichabits.jpg",
+                            IsDeleted = false,
+                            IsMain = true,
+                            ProductId = 6L
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            AltText = "Düşünme Sanatı",
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8180),
+                            ImageUrl = "/template/assets/images/products/dusunmesanati.jpg",
+                            IsDeleted = false,
+                            IsMain = true,
+                            ProductId = 7L
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            AltText = "Sapiens",
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8181),
+                            ImageUrl = "/template/assets/images/products/sapiens.jpg",
+                            IsDeleted = false,
+                            IsMain = true,
+                            ProductId = 8L
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            AltText = "Safahat",
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8182),
+                            ImageUrl = "/template/assets/images/products/safahat.jpg",
+                            IsDeleted = false,
+                            IsMain = true,
+                            ProductId = 9L
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            AltText = "Küçük Prens",
+                            CreatedAt = new DateTime(2025, 11, 21, 13, 11, 9, 350, DateTimeKind.Utc).AddTicks(8183),
+                            ImageUrl = "/template/assets/images/products/kucukprens.jpg",
+                            IsDeleted = false,
+                            IsMain = true,
+                            ProductId = 10L
+                        });
                 });
 
             modelBuilder.Entity("Kitkap.Entity.Entities.ShoppingCart", b =>

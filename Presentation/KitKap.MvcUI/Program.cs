@@ -7,78 +7,60 @@ using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
-
 builder.Services.AddDbContext<KitKapDbContext>(
     options => options.UseSqlServer(builder.Configuration.GetConnectionString("ConnStr"))
 );
-
 builder.Services.AddExtensions(builder.Configuration, builder.Environment);
 builder.Services.AddSession();
-
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 
 var app = builder.Build();
 
-// OTOMATIK MIGRATION VE ADMIN OLUŞTURMA
+// OTOMATIK MIGRATION VE SEEDING
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
+    var logger = services.GetRequiredService<ILogger<Program>>();
+
     try
     {
+        // Migration
         var context = services.GetRequiredService<KitKapDbContext>();
-        context.Database.Migrate(); // Otomatik migration çalıştır
+        await context.Database.MigrateAsync();
+        logger.LogInformation("✅ Migration başarıyla tamamlandı");
 
-        var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogInformation("Migration başarıyla tamamlandı");
-
-        // Role seeding migration'dan sonra çalışsın
+        // Rolleri oluştur (RoleSeeder)
         await RoleSeeder.SeedRolesAsync(services);
+        logger.LogInformation("✅ Roller oluşturuldu");
 
-        // ADMIN KULLANICI OLUŞTUR
+        // Admin'i Admin rolüne ata
         var userManager = services.GetRequiredService<UserManager<AppUser>>();
-        var adminEmail = "admin@kitkap.com";
-        var adminPassword = "Admin123!"; // ÖNEMLİ: Güçlü şifre kullan!
+        var adminId = "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d";
+        var adminUser = await userManager.FindByIdAsync(adminId);
 
-        var adminUser = await userManager.FindByEmailAsync(adminEmail);
-
-        if (adminUser == null)
+        if (adminUser != null)
         {
-            adminUser = new AppUser
-            {
-                UserName = adminEmail,
-                Email = adminEmail,
-                EmailConfirmed = true,
-                FirstName = "Tolga",
-                LastName = "Çetin",
-                IsActived = true,
-            };
-
-            var result = await userManager.CreateAsync(adminUser, adminPassword);
-
-            if (result.Succeeded)
+            if (!await userManager.IsInRoleAsync(adminUser, "Admin"))
             {
                 await userManager.AddToRoleAsync(adminUser, "Admin");
-                logger.LogInformation("✅ Admin kullanıcı oluşturuldu: {Email}", adminEmail);
+                logger.LogInformation("✅ Admin kullanıcı Admin rolüne atandı");
             }
             else
             {
-                logger.LogError("❌ Admin oluşturulamadı: {Errors}",
-                    string.Join(", ", result.Errors.Select(e => e.Description)));
+                logger.LogInformation("Admin kullanıcı zaten Admin rolünde");
             }
         }
         else
         {
-            logger.LogInformation("Admin kullanıcı zaten mevcut: {Email}", adminEmail);
+            logger.LogWarning("⚠️ Admin kullanıcı bulunamadı!");
         }
     }
     catch (Exception ex)
     {
-        var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "Migration veya seeding sırasında hata: {Message}", ex.Message);
-        throw; // Hata varsa uygulama başlamasın
+        logger.LogError(ex, "❌ Migration veya seeding sırasında hata: {Message}", ex.Message);
+        throw;
     }
 }
 
@@ -95,13 +77,11 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseSession();
 
-// Admin Area Route
 app.MapControllerRoute(
     name: "areas",
     pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
 );
 
-// Default Route
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}"

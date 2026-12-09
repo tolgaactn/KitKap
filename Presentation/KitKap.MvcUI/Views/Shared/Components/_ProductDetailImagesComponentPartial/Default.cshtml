@@ -1,17 +1,12 @@
 ﻿@model ProductDetailViewModel
-
 <div class="col-md-5 product-single-gallery">
     <div class="product-slider-container">
-        <div class="label-group">
-            <div class="product-label label-hot">Popüler</div>
-        </div>
         <div class="product-single-carousel owl-carousel owl-theme show-nav-hover">
             @foreach (var imageUrl in Model.ImageUrls)
             {
                 <div class="product-item">
                     <img class="product-single-image"
                          src="@imageUrl"
-                         data-zoom-image="@imageUrl"
                          width="380"
                          height="380"
                          alt="product" />
@@ -34,3 +29,32 @@
         }
     </div>
 </div>
+
+<style>
+    /* Zoom efektini tamamen kapat */
+    .product-single-image {
+        cursor: default !important;
+    }
+
+    .zoomContainer {
+        display: none !important;
+    }
+</style>
+
+<script>
+    $(document).ready(function() {
+        // Zoom'u kapat
+        $('.product-single-image').removeAttr('data-zoom-image');
+
+        // Owl Carousel varsa init et
+        if ($('.product-single-carousel').length && $.fn.owlCarousel) {
+            $('.product-single-carousel').owlCarousel({
+                items: 1,
+                loop: false,
+                nav: true,
+                dots: false,
+                navText: ['<i class="icon-angle-left">', '<i class="icon-angle-right">']
+            });
+        }
+    });
+</script>
